@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Shop Fashion by Thiri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-soft: #FAF8F5;
+      --gold-primary: #C5A059;
+      --gold-light: #E5C98B;
+      --gold-dark: #9A7734;
+      --text-dark: #1E1B18;
+      --text-muted: #6E655B;
+      --border-gold: rgba(197, 160, 89, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Welcome Intro Overlay */
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F0 50%, #F4EDE0 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-crest {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .gold-divider {
+      width: 90px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      margin: 16px auto 24px;
+    }
+
+    .welcome-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 24px rgba(197, 160, 89, 0.25);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(197, 160, 89, 0.38);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-primary);
+      padding: 9px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .brand-logo span {
+      color: var(--gold-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-white) 100%);
+      padding: 72px 6% 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 6%;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(197, 160, 89, 0.14);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .product-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-category {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(197, 160, 89, 0.18);
+    }
+
+    .product-price {
+      font-weight: 600;
+      color: var(--gold-dark);
+      font-size: 15px;
+    }
+
+    .btn-delete {
+      background: #fff5f5;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    /* Admin Panel */
+    #admin-panel {
+      display: none;
+      background: var(--bg-soft);
+      border: 1px solid var(--gold-primary);
+      border-radius: 4px;
+      padding: 28px;
+      margin-bottom: 44px;
+    }
+
+    #admin-panel.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border-gold);
+      background: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 24, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 1px solid var(--gold-primary);
+      border-radius: 4px;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 6%;
+      border-top: 1px solid var(--border-gold);
+      background: var(--bg-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-overlay">
+    <div class="welcome-crest">White &amp; Gold Atelier</div>
+    <h1 class="welcome-title">New Shop Fashion by Thiri</h1>
+    <div class="gold-divider"></div>
+    <p class="welcome-quote">“Timeless elegance crafted in luminous white and warm gold.”</p>
+    <button class="btn-gold" id="enter-site-btn">Enter Collection</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-logo">New Shop Fashion <span>by Thiri</span></a>
+    <div class="nav-actions">
+      <span id="admin-badge" style="display:none; font-size:11px; color:var(--gold-dark); font-weight:600;">Admin Active</span>
+      <button class="btn-outline-gold" id="login-open-btn">Admin Login</button>
+      <button class="btn-outline-gold" id="logout-btn" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Exclusive Couture &amp; Curated Styles</div>
+    <h1>New Shop Fashion by Thiri</h1>
+    <p>Discover refined silhouettes, graceful detailing, and signature white &amp; gold luxury pieces.</p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Admin Product Manager -->
+    <section id="admin-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 class="section-title" style="font-size:19px; margin:0;">Add New Fashion Item</h2>
+        <span style="font-size:12px; color:var(--text-muted);">Signed in: smile18102002@gmail.com</span>
+      </div>
+
+      <form id="add-product-form" class="form-grid">
+        <div class="form-group">
+          <label for="p-name">Item Name</label>
+          <input type="text" id="p-name" placeholder="e.g. Golden Silk Gown" required />
+        </div>
+        <div class="form-group">
+          <label for="p-category">Category</label>
+          <input type="text" id="p-category" placeholder="e.g. Evening Wear" required />
+        </div>
+        <div class="form-group">
+          <label for="p-price">Price</label>
+          <input type="text" id="p-price" placeholder="e.g. $120 / 4,200 THB" required />
+        </div>
+        <div class="form-group">
+          <label for="p-image">Image URL</label>
+          <input type="url" id="p-image" placeholder="https://..." required />
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="p-desc">Description</label>
+          <textarea id="p-desc" rows="2" placeholder="Fabric details, fit, and styling notes..."></textarea>
+        </div>
+        <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:14px;">
+          <button type="submit" class="btn-gold">Publish Item</button>
+          <span id="admin-status" class="status-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Collection -->
+    <div class="section-header">
+      <h2 class="section-title">Featured Collection</h2>
+      <span id="item-count" style="font-size:12px; color:var(--text-muted);">Loading...</span>
+    </div>
+
+    <div id="products-grid" class="products-grid"></div>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="modal-title">Admin Sign In</h3>
+      <p class="modal-sub">New Shop Fashion by Thiri</p>
+      <form id="login-form">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" value="smile18102002@gmail.com" required />
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter admin password" required />
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+          <button type="button" class="btn-outline-gold" id="login-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-gold" style="padding:10px 22px;">Sign In</button>
+        </div>
+        <div id="login-error" class="status-msg" style="color:#b91c1c;"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; <span id="year"></span> New Shop Fashion by Thiri. All Rights Reserved.
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Replace apiKey with your complete key from Firebase Console if truncated
+    const firebaseConfig = {
+      apiKey: "AIzaSyDyzwyUg5K70LTURzGUSGU/* YOUR_FULL_API_KEY */",
+      authDomain: "new-shop-fashion-by-thiri.firebaseapp.com",
+      projectId: "new-shop-fashion-by-thiri",
+      storageBucket: "new-shop-fashion-by-thiri.firebasestorage.app",
+      messagingSenderId: "157714564378",
+      appId: "1:157714564378:web:f8f7729f0",
+      measurementId: "G-5693PST7V1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const APP_ID = "new-shop-fashion-by-thiri";
+    const ADMIN_EMAIL = "smile18102002@gmail.com";
+    const productsColRef = collection(db, "artifacts", APP_ID, "public", "data", "products");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Welcome Overlay Logic
+    const welcomeOverlay = document.getElementById("welcome-overlay");
+    document.getElementById("enter-site-btn").addEventListener("click", () => {
+      welcomeOverlay.classList.add("hidden");
+    });
+
+    // Modal & Auth UI Elements
+    const loginModal = document.getElementById("login-modal");
+    const loginOpenBtn = document.getElementById("login-open-btn");
+    const loginCancelBtn = document.getElementById("login-cancel-btn");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const logoutBtn = document.getElementById("logout-btn");
+    const adminPanel = document.getElementById("admin-panel");
+    const adminBadge = document.getElementById("admin-badge");
+
+    loginOpenBtn.addEventListener("click", () => {
+      loginError.textContent = "";
+      loginModal.classList.add("active");
+    });
+
+    loginCancelBtn.addEventListener("click", () => {
+      loginModal.classList.remove("active");
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "Signing in...";
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        loginModal.classList.remove("active");
+        loginForm.reset();
+        document.getElementById("login-email").value = ADMIN_EMAIL;
+      } catch (err) {
+        loginError.textContent = err.message || "Sign in failed.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    let isAdminUser = false;
+
+    onAuthStateChanged(auth, (user) => {
+      isAdminUser = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      adminPanel.classList.toggle("active", isAdminUser);
+      adminBadge.style.display = isAdminUser ? "inline-block" : "none";
+      logoutBtn.style.display = isAdminUser ? "inline-block" : "none";
+      loginOpenBtn.style.display = isAdminUser ? "none" : "inline-block";
+      renderProducts(latestProducts);
+    });
+
+    // Add Product to Firestore
+    const addProductForm = document.getElementById("add-product-form");
+    const adminStatus = document.getElementById("admin-status");
+
+    addProductForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser) {
+        adminStatus.style.color = "#b91c1c";
+        adminStatus.textContent = "Only authenticated admin can add items.";
+        return;
+      }
+
+      adminStatus.style.color = "var(--gold-dark)";
+      adminStatus.textContent = "Publishing...";
+
+      const name = document.getElementById("p-name").value.trim();
+      const category = document.getElementById("p-category").value.trim();
+      const price = document.getElementById("p-price").value.trim();
+      const imageUrl = document.getElementById("p-image").value.trim();
+      const description = document.getElementById("p-desc").value.trim();
+
+      try {
+        await addDoc(productsColRef, {
+          name,
+          category,
+          price,
+          imageUrl,
+          description,
+          createdAt: serverTimestamp()
+        });
+        addProductForm.reset();
+        adminStatus.style.color = "#15803d";
+        adminStatus.textContent = "Item added to collection!";
+      } catch (err) {
+        adminStatus.style.color = "#b91c1c";
+        adminStatus.textContent = err.message || "Failed to add item.";
+      }
+    });
+
+    // Live Firestore Subscription
+    let latestProducts = [];
+    const productsGrid = document.getElementById("products-grid");
+    const itemCount = document.getElementById("item-count");
+
+    function escapeHtml(str = "") {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts(items) {
+      itemCount.textContent = `${items.length} ${items.length === 1 ? "Item" : "Items"}`;
+
+      if (!items.length) {
+        productsGrid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:48px 16px; color:var(--text-muted); border:1px dashed var(--border-gold);">
+            No pieces listed yet. Sign in as admin to add your first luxury item.
+          </div>
+        `;
+        return;
+      }
+
+      productsGrid.innerHTML = items.map((item) => `
+        <article class="product-card">
+          <img
+            src="${escapeHtml(item.imageUrl)}"
+            alt="${escapeHtml(item.name)}"
+            class="product-img"
+            onerror="this.src='https://placehold.co/600x700/FAF8F5/C5A059?text=New+Shop+Fashion+by+Thiri';"
+          />
+          <div class="product-body">
+            <div>
+              <div class="product-category">${escapeHtml(item.category || "Collection")}</div>
+              <h3 class="product-name">${escapeHtml(item.name)}</h3>
+              <p class="product-desc">${escapeHtml(item.description || "")}</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">${escapeHtml(item.price)}</span>
+              ${isAdminUser ? `<button class="btn-delete" data-id="${escapeHtml(item.id)}">Delete</button>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      if (isAdminUser) {
+        document.querySelectorAll(".btn-delete").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const docId = btn.getAttribute("data-id");
+            if (!docId) return;
+            try {
+              await deleteDoc(doc(db, "artifacts", APP_ID, "public", "data", "products", docId));
+            } catch (err) {
+              alert("Delete failed: " + err.message);
+            }
+          });
+        });
+      }
+    }
+
+    const q = query(productsColRef, orderBy("createdAt", "desc"));
+    onSnapshot(
+      q,
+      (snapshot) => {
+        latestProducts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderProducts(latestProducts);
+      },
+      (err) => {
+        itemCount.textContent = "0 Items";
+        productsGrid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:32px; color:#b91c1c;">
+            Could not load collection: ${escapeHtml(err.message)}
+          </div>
+        `;
+      }
+    );
+  </script>
+</body>
+</html>
